@@ -1,5 +1,4 @@
-/* 繁體中文 labels for the Reaction Stepper (names, buttons, table headings). Load after i18n-zh.js and before i18n.js.
-   The step explanations are still in English. */
+/* 繁體中文 labels for the Reaction Stepper (names, buttons, table headings). Load after i18n-zh.js and before i18n.js. Step text: stepper-zh-steps.js */
 Object.assign(window.I18N_ZH.word, {
  "Reaction Stepper": "反應逐步解析",
  "Stepper": "逐步解析",
@@ -116,3 +115,4 @@ Object.assign(window.I18N_ZH.word, {
  "12 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.": "12 個反應，一步一步看彎箭頭。先隱藏箭頭，在紙上畫，再對答案。",
  "4 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.": "4 個反應，一步一步看彎箭頭。先隱藏箭頭，在紙上畫，再對答案。"
 });
+Object.assign(window.I18N_ZH.word, {"Voice":"語音","Off":"關","Say again":"再說一次","This browser cannot speak. Try Chrome or Safari.":"這個瀏覽器不能朗讀，請用 Chrome 或 Safari。","No Chinese voice on this device. Add one in your phone settings: Text-to-speech.":"這台裝置沒有中文語音，請到手機設定的「文字轉語音」新增。","Yellow:":"黃色：","Green:":"綠色：","electrons moving":"移動的電子","bond just made":"剛形成的鍵"});

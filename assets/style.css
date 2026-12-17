@@ -1848,3 +1848,13 @@ html.naming-app .page-container { padding-top: 0.6rem; }
   main:has(.stp) h1 { font-size: 1.45rem; line-height: 1.2; margin: 0; }
   main:has(.stp) .header-box { margin-bottom: 0.9rem; }
 }
+.stp-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.stp-voice b { margin-right: 4px; }
+.stp-voice button { background: #23397F; border: 1px solid #5B74C4; padding: 0 12px; font-weight: 600; font-size: 0.92rem; }
+.stp-voice [aria-pressed="true"] { background: #fff; color: #16265C; }
+#stp-say { min-height: 3.2em; margin: 0 0 6px; text-align: center; color: #FFE27A; font-weight: 600; }
+#stp-say:empty, #stp-vmsg:empty { min-height: 0; margin: 0; }
+#stp-vmsg { color: #FFC9C9; margin: 0 0 8px; }
+#stp-svg.vo .aw { --d: 0s !important; display: none; }
+#stp-svg.vo .aw.show { display: inline; }
+#stp-svg.vo .now .ar { stroke-width: 4.2; animation-duration: 1.1s; }

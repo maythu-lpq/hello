@@ -29,7 +29,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `pages/stepper-ch8.html`, `-ch9`, `-ch10` (one page per chapter; `pages/stepper.html` = chapter chooser) + `assets/stepper.js` + `assets/stepper-data.js` + `assets/stepper-zh.js`: Reaction Stepper. 36 reactions
   (Ch 8–10), each step drawn from a short text format explained at the top of `stepper-data.js`. Every reaction must have a
   `SRC` entry (wiki note + section). "Hide arrows" = self-test. Link to one reaction with `stepper-ch8.html#<id>`.
-  Styles: the "Reaction Stepper" block in `assets/style.css`. Chinese: names and buttons only so far.
+  Styles: the "Reaction Stepper" block in `assets/style.css`. Chinese step text: `stepper-zh-steps.js` (one entry per
+  step, keep in sync). Voice: `stepper-voice.js` reads each arrow aloud (English / 中文 / both) with the device's own voices.
 - `pages/problems.html` + `assets/problems.js` + `assets/problems-data.js`: Textbook Study Problems ("predict the product",
   e.g. Wade 8-46 (a)–(q)). Structures are SMILES drawn by `assets/vendor/smiles-drawer.min.js` (MIT); stereo is a text tag
   (cis/trans/racemic). Each part: start, reagents, 4 options, answer, intermediate, why, wiki source, optional arrow-game link.

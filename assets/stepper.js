@@ -5,7 +5,7 @@
  */
 (function () {
 
-const { SRC } = window.STEPPER;
+const { SRC, ZH } = window.STEPPER, VO = window.STEPPER_VOICE;
 const CHAP = +document.querySelector('.stp').dataset.ch;            // each chapter has its own page
 const RX = window.STEPPER.RX.filter(r => r.ch === CHAP), CMP = [window.STEPPER.CMP[CHAP - 8]];
 const GROUP = { 'electrophilic-addition': 'Electrophilic addition', 'syn-addition': 'Syn addition', 'anti-addition': 'Anti addition', 'oxidative-cleavage': 'Oxidative cleavage', 'polymerization-metathesis': 'Polymers and metathesis' };
@@ -53,8 +53,8 @@ function draw(A,B,f,old,full){let o="";
  if(full&&f.n.includes("|"))for(const s of f.n.split("|")){const m=s.match(/^(\d+) (\d+) (.+)$/);o+=`<text class="n" x="${m[1]}" y="${m[2]}">${m[3]}</text>`}
  if(show)W.forEach((w,i)=>{const{S,E,cx,cy}=geo(w,A),l=Math.hypot(E[0]-cx,E[1]-cy)||1,ux=(E[0]-cx)/l,uy=(E[1]-cy)/l,bx=E[0]-ux*10,by=E[1]-uy*10,side=w.k>0?-1:1;
   const h=w.half?`${n1(E[0])},${n1(E[1])} ${n1(bx-uy*6.5*side)},${n1(by+ux*6.5*side)} ${n1(bx)},${n1(by)}`:`${n1(E[0])},${n1(E[1])} ${n1(bx-uy*5.5)},${n1(by+ux*5.5)} ${n1(bx+uy*5.5)},${n1(by-ux*5.5)}`;
-  o+=`<g style="--d:${(i*.35).toFixed(2)}s"><path class="ar" pathLength="1" d="M${n1(S[0])} ${n1(S[1])}Q${n1(cx)} ${n1(cy)} ${n1(bx+ux*3)} ${n1(by+uy*3)}"/><polygon class="ah" points="${h}"/></g>`});
- $("svg").innerHTML=o}
+  o+=`<g class="aw" style="--d:${(i*.35).toFixed(2)}s"><path class="ar" pathLength="1" d="M${n1(S[0])} ${n1(S[1])}Q${n1(cx)} ${n1(cy)} ${n1(bx+ux*3)} ${n1(by+uy*3)}"/><polygon class="ah" points="${h}"/></g>`});
+ $("svg").innerHTML=o;marks()}
 const ordMap=f=>{const o=Object.fromEntries(bonds(f).map(b=>[[b.a,b.b].sort().join(),order[b.k]]));o.$=atoms(f);return o};
 function box(r){let x0=999,x1=0,y0=999,y1=0;const add=(x,y,l=0,q=0)=>{x0=Math.min(x0,x-l);x1=Math.max(x1,x+q);y0=Math.min(y0,y);y1=Math.max(y1,y)};
  for(const f of r.steps){const A=atoms(f);for(const p of Object.values(A))add(p.x,p.y,(p.L||0)+6,(p.Rr||0)+(/[+-]/.test(p.fl)?18:4)+(p.fl.includes("++")?16:0));for(const w of arrows(f)){const{S,E,cx,cy}=geo(w,A);add((S[0]+2*cx+E[0])/4,(S[1]+2*cy+E[1])/4)}if(f.s==1){add(60,218);add(300,218)}if(f.n.includes("|"))for(const s of f.n.split("|")){const m=s.match(/^(\d+) (\d+) (.+)$/);add(+m[1],+m[2],m[3].length*4,m[3].length*4)}}
@@ -65,25 +65,43 @@ function scene(from){cancelAnimationFrame(raf);const f=cur.steps[st],A=atoms(f),
  const tick=t=>{const u=Math.min(1,Math.max(0,(t-t0)/600)),e=u*u*(3-2*u);if(u>=1){draw(A,B,f,prev,true);return}
   const M={};for(const k in A){const a=A[k],o=O[k];M[k]=o?{...a,x:o.x+(a.x-o.x)*e,y:o.y+(a.y-o.y)*e}:{...a,op:e}}draw(M,B,f,prev,false);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 
+/* ---- language + voice ---- */
+const isZh=()=>document.documentElement.dataset.lang==='zh';
+const txt=(r,i,zh)=>{const f=r.steps[i],z=ZH[r.id][i+1];return zh?{t:z[0],d:z[1]}:{t:f.t,d:f.d}};
+const capOf=(r,i)=>{const n=r.steps[i].n;if(!n||n.includes("|"))return"";return isZh()&&ZH[r.id][i+1][2]||n.replace(/^\d+ \d+ /,"")};
+let voice='off',shown=new Set(),now=-1;
+const marks=()=>{$("svg").classList.toggle('vo',voice!=='off');$("svg").querySelectorAll('.aw').forEach((g,i)=>{g.classList.toggle('show',shown.has(i));g.classList.toggle('now',i===now)})};
+function speak(){VO.stop();shown=new Set();now=-1;$("say").textContent='';marks();if(voice==='off')return;
+ const f=cur.steps[st],A=atoms(f),B=bonds(f),W=arrows(f),hid=hide&&!peek&&f.w;
+ const list=(voice==='both'?['en','zh']:[voice]).flatMap(l=>{const x=txt(cur,st,l==='zh');return VO.lines(x.t,x.d,A,B,W,l,hid)});
+ VO.say(list,l=>{now=-1;if(l.arrow!=null){shown.add(l.arrow);now=l.arrow}$("say").textContent=l.text;marks()},()=>{now=-1;W.forEach((_,i)=>shown.add(i));marks();$("say").textContent='';
+  if(timer){if(st<cur.steps.length-1)go(st+1);else{timer=0;ui()}}})}
+function setVoice(v){const was=timer;stop();voice=v;["off","en","zh","both"].forEach(k=>$("v-"+k).setAttribute('aria-pressed',k===v));
+ const miss=v!=='off'&&(v==='both'?['en','zh']:[v]).filter(l=>!VO.voiceFor(l));
+ $("vmsg").textContent=!VO.ok?'This browser cannot speak. Try Chrome or Safari.':miss&&miss.length&&speechSynthesis.getVoices().length?(miss.includes('zh')?'No Chinese voice on this device. Add one in your phone settings: Text-to-speech.':'No English voice on this device.'):'';
+ if(!VO.ok)voice='off';scene(null);ui();speak()}
+
 /* ---- viewer ---- */
 const beep=(a,b)=>{if(!snd)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+.18);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(AC.destination);o.start();o.stop(t+.26)}catch(e){}};
-function ui(){const f=cur.steps[st],n=cur.steps.length;$("cap").textContent=f.n.includes("|")?"":f.n.replace(/^\d+ \d+ /,"");$("stt").textContent=`Step ${st+1} of ${n}: ${f.t}`;
- const cover=hide&&!peek&&f.w;$("std").textContent=cover?"Where do the electrons go? Draw the arrows on paper first, then press Show arrows.":f.d;
+function ui(){const f=cur.steps[st],n=cur.steps.length;const zh=isZh(),x=txt(cur,st,zh);$("cap").textContent=capOf(cur,st);$("tipt").textContent=zh?ZH[cur.id][0]:cur.tip;$("stt").textContent=zh?`第 ${st+1} 步，共 ${n} 步：${x.t}`:`Step ${st+1} of ${n}: ${f.t}`;
+ const cover=hide&&!peek&&f.w;$("std").textContent=cover?(zh?"電子要往哪裡移動？先在紙上畫箭頭，再按「顯示箭頭」。":"Where do the electrons go? Draw the arrows on paper first, then press Show arrows."):x.d;
  $("dots").innerHTML=cur.steps.map((_,i)=>`<i class="${i<=st?"on":""}"></i>`).join("");$("prev").disabled=st==0;
  $("next").textContent=cover?"Show arrows":st<n-1?"Next step":"Next reaction";$("play").textContent=timer?"Pause":"Play all";$("hide").setAttribute("aria-pressed",hide)}
-function go(i){const o=st;st=i;peek=false;scene(Math.abs(o-i)==1?o:null);ui();beep(420,640)}
-function stop(){clearInterval(timer);timer=0}
+function go(i){const o=st;st=i;peek=false;scene(Math.abs(o-i)==1?o:null);ui();beep(420,640);speak()}
+function stop(){if(timer>0)clearInterval(timer);timer=0;VO.stop()}
 function learn(){const d=done.has(cur.id);$("learn").textContent=d?"Learned. Undo":"Mark as learned"}
-function open(id,hash=true){const r=RX.find(x=>x.id==id);if(!r)return;stop();cur=r;st=0;peek=false;$("name").textContent=r.name;$("rgt").textContent=r.rgt;$("tipt").textContent=r.tip;$("svg").setAttribute("viewBox",box(r));const [pg,sec]=SRC[r.id];$("src").innerHTML=`📖 Source: <a href="${pg}.html">wiki/${pg}.md</a> (Section ${sec})`;$("tags").innerHTML=r.tags.map(t=>`<span>${t}</span>`).join("");scene(null);ui();learn();list();$("pick").value=id;if(hash)try{history.replaceState(null,"","#"+id)}catch(e){}}
+function open(id,hash=true){const r=RX.find(x=>x.id==id);if(!r)return;stop();cur=r;st=0;peek=false;$("name").textContent=r.name;$("rgt").textContent=r.rgt;$("svg").setAttribute("viewBox",box(r));const [pg,sec]=SRC[r.id];$("src").innerHTML=`📖 Source: <a href="${pg}.html">wiki/${pg}.md</a> (Section ${sec})`;$("tags").innerHTML=r.tags.map(t=>`<span>${t}</span>`).join("");scene(null);ui();learn();list();speak();$("pick").value=id;if(hash)try{history.replaceState(null,"","#"+id)}catch(e){}}
 const flat=s=>s.toLowerCase().replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/[⁺⁻]/g,"");
 function list(){const q=flat($("q").value.trim()),hit=RX.filter(r=>flat(r.name+" "+r.rgt+" "+r.tags.join(" ")).includes(q));
  $("list").innerHTML=hit.length?PARTS.map(c=>{const x=hit.filter(r=>part(r)==c);return x.length?`<h3>${c}</h3>`+x.map(r=>`<button data-id="${r.id}" aria-current="${r==cur}">${r.name}${done.has(r.id)?"<i>Learned</i>":""}</button>`).join(""):""}).join(""):"<p>No reaction matches. Try a reagent such as HBr.</p>"}
 $("pick").innerHTML=PARTS.map(c=>`<optgroup label="${c}">${RX.filter(r=>part(r)==c).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>`).join("");
 $("pick").onchange=e=>open(e.target.value);$("q").oninput=list;$("list").onclick=e=>{const b=e.target.closest("button");if(b)open(b.dataset.id)};
-const next=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();return}if(st<cur.steps.length-1)go(st+1);else open(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length].id)};
+const next=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();speak();return}if(st<cur.steps.length-1)go(st+1);else open(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length].id)};
 $("next").onclick=()=>{stop();next()};$("prev").onclick=()=>{stop();if(st)go(st-1)};
-$("play").onclick=()=>{if(timer){stop();ui();return}hide=false;if(st==cur.steps.length-1)go(0);else scene(null);timer=setInterval(()=>{if(st<cur.steps.length-1)go(st+1);if(st==cur.steps.length-1)stop();ui()},5000);ui()};
-$("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui()};
+$("play").onclick=()=>{if(timer){stop();shown=new Set(arrows(cur.steps[st]).keys());marks();ui();return}stop();hide=false;if(voice!=="off"){timer=-1;if(st==cur.steps.length-1)go(0);else{scene(null);speak()}ui();return}if(st==cur.steps.length-1)go(0);else scene(null);timer=setInterval(()=>{if(st<cur.steps.length-1)go(st+1);if(st==cur.steps.length-1)stop();ui()},5000);ui()};
+$("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui();speak()};
+["off","en","zh","both"].forEach(k=>$("v-"+k).onclick=()=>setVoice(k));$("again").onclick=()=>{if(voice==="off")setVoice(isZh()?"zh":"en");else{stop();ui();speak()}};
+new MutationObserver(()=>ui()).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});addEventListener("pagehide",()=>VO.stop());
 $("snd").onclick=()=>{snd=!snd;$("snd").setAttribute("aria-pressed",snd);beep(500,800)};
 $("learn").onclick=()=>{done.has(cur.id)?done.delete(cur.id):done.add(cur.id);store.set("ochem_stepper_done",[...done]);learn();list()};
 addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight"){stop();next()}if(e.key=="ArrowLeft"&&st){stop();go(st-1)}});
