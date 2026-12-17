@@ -44,7 +44,7 @@
 
   async function offlineReady() {
     try {
-      const keys = await caches.keys(); const k = keys.find(x => x.startsWith('ochem-offline-')); if (!k) return false;
+      const keys = await caches.keys(); const k = keys.find(x => x.startsWith('ochem-hello-offline-')); if (!k) return false;
       const c = await caches.open(k);
       const need = naming ? ['pages/nomenclature.html', 'assets/nomenclature-data.js'] : ['index.html', 'assets/chat.js', 'wiki/alcohols.md'];
       for (const f of need) if (!(await c.match(new URL(f, base).href, { ignoreSearch: true }))) return false;

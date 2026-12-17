@@ -177,7 +177,7 @@
   /* ---------------- state: background worker or in-page fallback ---------------- */
   async function loadState() {
     if (sw) {
-      try { const c = await caches.open('ochem-tutor-v1'); const r = await c.match(new URL('__tutor_state.json', BASE).href); state = r ? await r.json() : { messages: [] }; }
+      try { const c = await caches.open('ochem-hello-tutor-v1'); const r = await c.match(new URL('__tutor_state.json', BASE).href); state = r ? await r.json() : { messages: [] }; }
       catch (e) { state = { messages: [] }; }
     } else {
       try { state = JSON.parse(localStorage.getItem(LOCAL_STATE) || '{"messages":[]}'); } catch (e) { state = { messages: [] }; }
@@ -349,7 +349,7 @@
         const reg = await navigator.serviceWorker.register(new URL('tutor-sw.js', BASE).href, { scope: BASE });
         await navigator.serviceWorker.ready;
         sw = reg.active || reg.waiting || reg.installing;
-        new BroadcastChannel('ochem-tutor').onmessage = () => loadState();
+        new BroadcastChannel('ochem-hello-tutor').onmessage = () => loadState();
       } catch (e) { sw = null; }
     }
     loadState();

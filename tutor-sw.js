@@ -2,14 +2,14 @@
  * tutor-sw.js — background worker for the AI Tutor.
  * The question is sent here, so it keeps running while the student opens other
  * pages. The conversation is saved in Cache Storage and every open page is told
- * when it changes (BroadcastChannel 'ochem-tutor').
+ * when it changes (BroadcastChannel 'ochem-hello-tutor').
  * No API key is stored here: it arrives with each request and is not saved.
  */
 importScripts('assets/tutor-core.js');
 
-const CACHE = 'ochem-tutor-v1';
+const CACHE = 'ochem-hello-tutor-v1';
 const KEY = new URL('__tutor_state.json', self.registration.scope).href;
-const chan = new BroadcastChannel('ochem-tutor');
+const chan = new BroadcastChannel('ochem-hello-tutor');
 
 async function getState() {
   const c = await caches.open(CACHE);
@@ -32,7 +32,7 @@ self.addEventListener('activate', e => e.waitUntil(cleanOld().then(() => self.cl
  installed apps "O-Chem Hub" (app.webmanifest) and "O-Chem Naming" (naming.webmanifest) — work without internet (e.g. on the bus).
  * Network first (3 s timeout) so updates arrive when online; the cache is the fallback.
  * The list is written by tools/pwa/make_offline_list.py — rerun it after adding files. */
-const OFFLINE = 'ochem-offline-v3';
+const OFFLINE = 'ochem-hello-offline-v3';
 const OFFLINE_FILES = /*FILES*/[
  "./",
  "app.webmanifest",
@@ -113,7 +113,7 @@ async function precache() {
   await Promise.all(OFFLINE_FILES.map(f => c.add(new Request(new URL(f, self.registration.scope).href, { cache: 'reload' })).catch(() => {})));
 }
 async function cleanOld() {
-  for (const k of await caches.keys()) if (k.startsWith('ochem-offline-') && k !== OFFLINE) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('ochem-hello-offline-') && k !== OFFLINE) await caches.delete(k);
 }
 const timeout = ms => new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms));
 async function networkFirst(req) {

@@ -1,6 +1,6 @@
 {
-  "name": "O-Chem Mechanism Hub",
-  "short_name": "O-Chem Hub",
+  "name": "O-Chem Hub (test copy)",
+  "short_name": "O-Chem TEST",
   "description": "Organic reaction mechanisms (Wade Ch 5–10): animations, arrow-pushing game, textbook problems, quiz, naming practice and Q&A chat. Works offline.",
   "id": "./index.html?app=hub",
   "start_url": "./index.html?app=hub",
