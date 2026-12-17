@@ -17,17 +17,20 @@
       ['E1', 'Unimolecular elimination', P('e1.html')],
       ['E2', 'Bimolecular elimination', P('e2.html')] ] },
     { id: 'alkene', icon: '🧪', title: 'Reactions of Alkenes', sub: 'Wade Ch 8', items: [
+      ['Stepper Ch 8', 'curved arrows, one step at a time', P('stepper-ch8.html')],
       ['Electrophilic Addition', 'HX · hydration · oxymercuration', P('electrophilic-addition.html')],
       ['Syn Addition', 'hydroboration · H₂ · carbenes · OsO₄', P('syn-addition.html')],
       ['Anti Addition', 'X₂ · halohydrins · epoxides', P('anti-addition.html')],
       ['Oxidative Cleavage', 'ozonolysis · KMnO₄', P('oxidative-cleavage.html')],
       ['Polymerization & Metathesis', 'chain growth · Grubbs', P('polymerization-metathesis.html')] ] },
     { id: 'alkyne-alcohol', icon: '🔗', title: 'Alkynes & Alcohols', sub: 'Wade Ch 9–10', items: [
+      ['Stepper Ch 9', 'curved arrows, one step at a time', P('stepper-ch9.html')],
+      ['Stepper Ch 10', 'curved arrows, one step at a time', P('stepper-ch10.html')],
       ['Alkynes', 'acetylides · Lindlar vs Na/NH₃ · hydration', P('alkynes.html')],
       ['Alcohols', 'Grignard · NaBH₄ / LiAlH₄ · thiols', P('alcohols.html')] ] },
     { id: 'tools', icon: '🛠️', title: 'Study Tools', sub: 'practice & ask', items: [
       ['Reaction Predictor', 'SN1 / SN2 / E1 / E2', P('predictor.html')],
-      ['Reaction Stepper', 'curved arrows, one step at a time', P('stepper.html')],
+      ['Reaction Stepper', 'choose a chapter', P('stepper.html')],
       ['Arrow-Pushing Game', 'draw the electron flow yourself', P('arrow-game.html')],
       ['Nomenclature Practice', 'name it · pick it · type it', P('nomenclature.html')],
       ['Textbook Study Problems', 'Wade Ch 8 &amp; Ch 9 problems', P('problems.html')],

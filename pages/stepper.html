@@ -52,36 +52,14 @@
     <div class="header-box">
       <div class="source-cite">🧭 Learn &amp; self-test &bull; Grounded in <code>wiki/*.md</code> (Wade Ch 8–10)</div>
       <h1>Reaction Stepper</h1>
-      <p class="lead">36 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.</p>
+      <p class="lead">Choose a chapter.</p>
     </div>
 
-    <section class="stp" aria-label="Reaction Stepper">
-      <div class="stp-side"><input id="stp-q" type="search" placeholder="Search name or reagent" aria-label="Search reactions"><div id="stp-list"></div></div>
-      <div>
-        <select id="stp-pick" aria-label="Choose a reaction"></select>
-        <h2 id="stp-name"></h2>
-        <div id="stp-rgt" class="notranslate"></div>
-        <svg id="stp-svg" class="notranslate" viewBox="0 0 440 230" role="img" aria-labelledby="stp-stt"></svg>
-        <p id="stp-cap"></p>
-        <div class="stp-key"><span><b style="color:#FFD43B">Yellow:</b> electrons moving</span><span><b style="color:#7FF0BD">Green:</b> bond just made</span></div>
-        <div class="stp-ct"><button type="button" id="stp-prev">Back</button><button type="button" id="stp-next">Next step</button><button type="button" id="stp-play">Play all</button><button type="button" id="stp-hide" aria-pressed="false">Hide arrows</button><button type="button" id="stp-snd" aria-pressed="false">Sound</button></div>
-        <div id="stp-dots"></div>
-        <div id="stp-txt" aria-live="polite"><h3 id="stp-stt"></h3><p id="stp-std"></p></div>
-      </div>
-    </section>
-
-    <section class="card stp-tip">
-      <h2>Remember for the exam</h2>
-      <p id="stp-tipt"></p>
-      <div id="stp-tags"></div>
-      <p id="stp-src"></p>
-      <button type="button" id="stp-learn"></button>
-    </section>
-
-    <section class="card">
-      <h2>Reagent tables</h2>
-      <div id="stp-cmp"></div>
-    </section>
+    <div class="stp-pickch">
+      <a class="card" href="stepper-ch8.html"><b>Chapter 8</b><span>Reactions of Alkenes</span><small>20 reactions</small></a>
+      <a class="card" href="stepper-ch9.html"><b>Chapter 9</b><span>Alkynes</span><small>12 reactions</small></a>
+      <a class="card" href="stepper-ch10.html"><b>Chapter 10</b><span>Making Alcohols</span><small>4 reactions</small></a>
+    </div>
   </main>
 
   <footer>
@@ -89,8 +67,6 @@
   </footer>
 
   <script src="../assets/app.js"></script>
-  <script src="../assets/stepper-data.js"></script>
-  <script src="../assets/stepper.js"></script>
   <script src="../assets/config.js"></script>
   <script src="../assets/tutor-core.js"></script>
   <script src="../assets/tutor.js"></script>

@@ -1,11 +1,18 @@
 /**
- * stepper.js — Reaction Stepper (pages/stepper.html): curved-arrow mechanisms one step at a time.
+ * stepper.js — Reaction Stepper (pages/stepper-ch8.html, -ch9, -ch10): curved-arrow mechanisms one step at a time.
  * Atoms with the same id glide between steps; a bond that was just made is drawn green.
  * "Hide arrows" lets the student draw the arrows on paper first. Data: assets/stepper-data.js
  */
 (function () {
 
-const { RX, CMP, SRC } = window.STEPPER;
+const { SRC } = window.STEPPER;
+const CHAP = +document.querySelector('.stp').dataset.ch;            // each chapter has its own page
+const RX = window.STEPPER.RX.filter(r => r.ch === CHAP), CMP = [window.STEPPER.CMP[CHAP - 8]];
+const GROUP = { 'electrophilic-addition': 'Electrophilic addition', 'syn-addition': 'Syn addition', 'anti-addition': 'Anti addition', 'oxidative-cleavage': 'Oxidative cleavage', 'polymerization-metathesis': 'Polymers and metathesis' };
+const PART = { acetylide: 'Acetylide ions', alkylation: 'Acetylide ions', acetcarbonyl: 'Acetylide ions', dehydrohalogenation: 'Making alkynes', lindlar: 'Reduction to alkenes', dissolving: 'Reduction to alkenes', alkynex2: 'Adding X₂ and HX', alkynehx: 'Adding X₂ and HX', mercuric: 'Adding water', alkynebh: 'Adding water', tautomer: 'Adding water', alkyneox: 'Oxidation', grignard: 'Grignard reagents', gester: 'Grignard reagents', gepoxide: 'Grignard reagents', hydride: 'Hydride reagents' };
+const part = r => PART[r.id] || GROUP[SRC[r.id][0]];
+const PARTS = [...new Set(RX.map(part))];
+const ORDER = PARTS.flatMap(p => RX.filter(r => part(r) === p));   // same order as the list
 const $=i=>document.getElementById('stp-'+i),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let cur=RX[0],st=0,hide=false,peek=false,snd=false,timer=0,raf=0,done=new Set(store.get("ochem_stepper_done")||[]),AC;
@@ -68,13 +75,12 @@ function go(i){const o=st;st=i;peek=false;scene(Math.abs(o-i)==1?o:null);ui();be
 function stop(){clearInterval(timer);timer=0}
 function learn(){const d=done.has(cur.id);$("learn").textContent=d?"Learned. Undo":"Mark as learned"}
 function open(id,hash=true){const r=RX.find(x=>x.id==id);if(!r)return;stop();cur=r;st=0;peek=false;$("name").textContent=r.name;$("rgt").textContent=r.rgt;$("tipt").textContent=r.tip;$("svg").setAttribute("viewBox",box(r));const [pg,sec]=SRC[r.id];$("src").innerHTML=`📖 Source: <a href="${pg}.html">wiki/${pg}.md</a> (Section ${sec})`;$("tags").innerHTML=r.tags.map(t=>`<span>${t}</span>`).join("");scene(null);ui();learn();list();$("pick").value=id;if(hash)try{history.replaceState(null,"","#"+id)}catch(e){}}
-const CH={8:"Chapter 8: alkenes",9:"Chapter 9: alkynes",10:"Chapter 10: making alcohols"};
 const flat=s=>s.toLowerCase().replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/[⁺⁻]/g,"");
 function list(){const q=flat($("q").value.trim()),hit=RX.filter(r=>flat(r.name+" "+r.rgt+" "+r.tags.join(" ")).includes(q));
- $("list").innerHTML=hit.length?[8,9,10].map(c=>{const x=hit.filter(r=>r.ch==c);return x.length?`<h3>${CH[c]}</h3>`+x.map(r=>`<button data-id="${r.id}" aria-current="${r==cur}">${r.name}${done.has(r.id)?"<i>Learned</i>":""}</button>`).join(""):""}).join(""):"<p>No reaction matches. Try a reagent such as HBr.</p>"}
-$("pick").innerHTML=[8,9,10].map(c=>`<optgroup label="${CH[c]}">${RX.filter(r=>r.ch==c).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>`).join("");
+ $("list").innerHTML=hit.length?PARTS.map(c=>{const x=hit.filter(r=>part(r)==c);return x.length?`<h3>${c}</h3>`+x.map(r=>`<button data-id="${r.id}" aria-current="${r==cur}">${r.name}${done.has(r.id)?"<i>Learned</i>":""}</button>`).join(""):""}).join(""):"<p>No reaction matches. Try a reagent such as HBr.</p>"}
+$("pick").innerHTML=PARTS.map(c=>`<optgroup label="${c}">${RX.filter(r=>part(r)==c).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</optgroup>`).join("");
 $("pick").onchange=e=>open(e.target.value);$("q").oninput=list;$("list").onclick=e=>{const b=e.target.closest("button");if(b)open(b.dataset.id)};
-const next=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();return}if(st<cur.steps.length-1)go(st+1);else open(RX[(RX.indexOf(cur)+1)%RX.length].id)};
+const next=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();return}if(st<cur.steps.length-1)go(st+1);else open(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length].id)};
 $("next").onclick=()=>{stop();next()};$("prev").onclick=()=>{stop();if(st)go(st-1)};
 $("play").onclick=()=>{if(timer){stop();ui();return}hide=false;if(st==cur.steps.length-1)go(0);else scene(null);timer=setInterval(()=>{if(st<cur.steps.length-1)go(st+1);if(st==cur.steps.length-1)stop();ui()},5000);ui()};
 $("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui()};
@@ -85,5 +91,5 @@ addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
 /* ---- compare ---- */
 $("cmp").innerHTML=CMP.map(([t,h,r])=>`<h3>${t}</h3><table class="stp-table"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
 const route=()=>{const h=location.hash.slice(1);if(RX.some(r=>r.id==h))open(h,false)};
-open("halogenation",false);route();addEventListener("hashchange",route);
+open(RX[0].id,false);route();addEventListener("hashchange",route);
 })();
