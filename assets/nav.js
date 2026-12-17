@@ -27,6 +27,7 @@
       ['Alcohols', 'Grignard · NaBH₄ / LiAlH₄ · thiols', P('alcohols.html')] ] },
     { id: 'tools', icon: '🛠️', title: 'Study Tools', sub: 'practice & ask', items: [
       ['Reaction Predictor', 'SN1 / SN2 / E1 / E2', P('predictor.html')],
+      ['Reaction Stepper', 'curved arrows, one step at a time', P('stepper.html')],
       ['Arrow-Pushing Game', 'draw the electron flow yourself', P('arrow-game.html')],
       ['Nomenclature Practice', 'name it · pick it · type it', P('nomenclature.html')],
       ['Textbook Study Problems', 'Wade Ch 8 &amp; Ch 9 problems', P('problems.html')],

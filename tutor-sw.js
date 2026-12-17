@@ -32,7 +32,7 @@ self.addEventListener('activate', e => e.waitUntil(cleanOld().then(() => self.cl
  installed apps "O-Chem Hub" (app.webmanifest) and "O-Chem Naming" (naming.webmanifest) — work without internet (e.g. on the bus).
  * Network first (3 s timeout) so updates arrive when online; the cache is the fallback.
  * The list is written by tools/pwa/make_offline_list.py — rerun it after adding files. */
-const OFFLINE = 'ochem-offline-v2';
+const OFFLINE = 'ochem-offline-v3';
 const OFFLINE_FILES = /*FILES*/[
  "./",
  "app.webmanifest",
@@ -61,6 +61,9 @@ const OFFLINE_FILES = /*FILES*/[
  "assets/problems-data.js",
  "assets/problems.js",
  "assets/pwa.js",
+ "assets/stepper-data.js",
+ "assets/stepper-zh.js",
+ "assets/stepper.js",
  "assets/style.css",
  "assets/tutor-core.js",
  "assets/tutor.js",
@@ -86,6 +89,7 @@ const OFFLINE_FILES = /*FILES*/[
  "pages/quiz.html",
  "pages/sn1.html",
  "pages/sn2.html",
+ "pages/stepper.html",
  "pages/syn-addition.html",
  "slides/content.json",
  "slides/index.html",

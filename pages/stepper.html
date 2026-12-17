@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Stepper — Curved Arrows Step by Step</title>
+  <link rel="manifest" href="../app.webmanifest">
+  <meta name="theme-color" content="#1E3A8A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="O-Chem Hub">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="../assets/icons/hub-apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">
+        <span>⚗️ O-Chem Mechanism Hub</span>
+        <span class="brand-badge">Stepper</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="sn1.html">S<sub>N</sub>1</a></li>
+          <li><a href="sn2.html">S<sub>N</sub>2</a></li>
+          <li><a href="e1.html">E1</a></li>
+          <li><a href="e2.html">E2</a></li>
+          <li><a href="electrophilic-addition.html">Addition</a></li>
+          <li><a href="syn-addition.html">Syn</a></li>
+          <li><a href="anti-addition.html">Anti</a></li>
+          <li><a href="oxidative-cleavage.html">Cleavage</a></li>
+          <li><a href="polymerization-metathesis.html">Polymer</a></li>
+          <li><a href="predictor.html">Predictor</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="chat.html">Q&amp;A Chat</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> &rsaquo; <span>Study Tools</span> &rsaquo; <span>Reaction Stepper</span>
+    </div>
+
+    <div class="header-box">
+      <div class="source-cite">🧭 Learn &amp; self-test &bull; Grounded in <code>wiki/*.md</code> (Wade Ch 8–10)</div>
+      <h1>Reaction Stepper</h1>
+      <p class="lead">36 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.</p>
+    </div>
+
+    <section class="stp" aria-label="Reaction Stepper">
+      <div class="stp-side"><input id="stp-q" type="search" placeholder="Search name or reagent" aria-label="Search reactions"><div id="stp-list"></div></div>
+      <div>
+        <select id="stp-pick" aria-label="Choose a reaction"></select>
+        <h2 id="stp-name"></h2>
+        <div id="stp-rgt" class="notranslate"></div>
+        <svg id="stp-svg" class="notranslate" viewBox="0 0 440 230" role="img" aria-labelledby="stp-stt"></svg>
+        <p id="stp-cap"></p>
+        <div class="stp-key"><span><b style="color:#FFD43B">Yellow:</b> electrons moving</span><span><b style="color:#7FF0BD">Green:</b> bond just made</span></div>
+        <div class="stp-ct"><button type="button" id="stp-prev">Back</button><button type="button" id="stp-next">Next step</button><button type="button" id="stp-play">Play all</button><button type="button" id="stp-hide" aria-pressed="false">Hide arrows</button><button type="button" id="stp-snd" aria-pressed="false">Sound</button></div>
+        <div id="stp-dots"></div>
+        <div id="stp-txt" aria-live="polite"><h3 id="stp-stt"></h3><p id="stp-std"></p></div>
+      </div>
+    </section>
+
+    <section class="card stp-tip">
+      <h2>Remember for the exam</h2>
+      <p id="stp-tipt"></p>
+      <div id="stp-tags"></div>
+      <p id="stp-src"></p>
+      <button type="button" id="stp-learn"></button>
+    </section>
+
+    <section class="card">
+      <h2>Reagent tables</h2>
+      <div id="stp-cmp"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Organic Chemistry Reaction Mechanism Wiki &bull; Reaction Stepper</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+  <script src="../assets/stepper-data.js"></script>
+  <script src="../assets/stepper.js"></script>
+  <script src="../assets/config.js"></script>
+  <script src="../assets/tutor-core.js"></script>
+  <script src="../assets/tutor.js"></script>
+  <script src="../assets/nav.js"></script>
+  <script src="../assets/pwa.js"></script>
+  <script src="../assets/i18n-zh.js"></script>
+  <script src="../assets/stepper-zh.js"></script>
+  <script src="../assets/i18n.js"></script>
+</body>
+</html>

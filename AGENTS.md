@@ -26,6 +26,10 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   curved arrows (drag or tap-tap); problems = every `mech2d` scene + extra practice problems. Add new mechanisms to its ORDER list.
   Textbook problems (Wade Ch 8, "propose a mechanism") cite only the problem number and the reaction, in our own words and drawings —
   never copy the textbook's problem text or figures (the repo is public).
+- `pages/stepper.html` + `assets/stepper.js` + `assets/stepper-data.js` + `assets/stepper-zh.js`: Reaction Stepper. 36 reactions
+  (Ch 8–10), each step drawn from a short text format explained at the top of `stepper-data.js`. Every reaction must have a
+  `SRC` entry (wiki note + section). "Hide arrows" = self-test. Link to one reaction with `stepper.html#<id>`.
+  Styles: the "Reaction Stepper" block in `assets/style.css`. Chinese: names and buttons only so far.
 - `pages/problems.html` + `assets/problems.js` + `assets/problems-data.js`: Textbook Study Problems ("predict the product",
   e.g. Wade 8-46 (a)–(q)). Structures are SMILES drawn by `assets/vendor/smiles-drawer.min.js` (MIT); stereo is a text tag
   (cis/trans/racemic). Each part: start, reagents, 4 options, answer, intermediate, why, wiki source, optional arrow-game link.
